@@ -53,4 +53,4 @@ This system automates customer support operations using Salesforce Service Cloud
 
 ## Author
 Mohammad Abdul Ghazni Hannan
-Final Year Major Project - Salesforce CRM
+Project - Salesforce CRM
