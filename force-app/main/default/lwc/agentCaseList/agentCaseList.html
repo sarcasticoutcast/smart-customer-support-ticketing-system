@@ -1,0 +1,102 @@
+<template>
+    <lightning-card title="My Open Cases" icon-name="standard:case">
+        <div class="slds-m-around_medium">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center">
+                    <lightning-spinner variant="brand" size="large" alternative-text="Loading..."></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error Alert -->
+            <template if:true={hasError}>
+                <div class="slds-m-bottom_medium">
+                    <div class="slds-alert slds-alert_error slds-alert_dismissible" role="alert">
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse slds-alert__close" type="button" title="Close alert">
+                            <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"></path>
+                            </svg>
+                        </button>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_small">Error Loading Cases</h2>
+                        <p>Unable to retrieve your open cases. Please refresh and try again.</p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:true={isEmpty}>
+                <div class="slds-align_absolute-center slds-m-vertical_x-large">
+                    <svg class="slds-icon slds-icon_large slds-icon-text-default slds-m-bottom_medium" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3.75 1h16.5c1.24 0 2.25 1.01 2.25 2.25v17.5c0 1.24-1.01 2.25-2.25 2.25H3.75C2.51 23 1.5 21.99 1.5 20.75V3.25C1.5 2.01 2.51 1 3.75 1zm0 1.5c-.41 0-.75.34-.75.75v17.5c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75V3.25c0-.41-.34-.75-.75-.75H3.75zM6 6h12v2H6V6zm0 4h12v2H6v-2zm0 4h8v2H6v-2z"></path>
+                    </svg>
+                    <h3 class="slds-text-heading_medium">No Open Cases</h3>
+                    <p class="slds-text-body_regular slds-text-color_weak">All your cases are closed! Great work.</p>
+                </div>
+            </template>
+
+            <!-- Cases Table -->
+            <template if:true={hasCases}>
+                <div class="slds-m-bottom_medium">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="slds-text-title_caps slds-is-sortable">
+                                    <span class="slds-assistive-text">Case</span>
+                                    <span>Case #</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>Subject</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>Category</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>Priority</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>Status</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>SLA Status</span>
+                                </th>
+                                <th scope="col" class="slds-text-title_caps">
+                                    <span>Response Deadline</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={cases} for:item="c">
+                                <tr key={c.caseId} class="slds-hint-parent">
+                                    <th scope="row" data-label="Case #">
+                                        <a href={c.caseUrl} class="slds-text-link">{c.caseNumber}</a>
+                                    </th>
+                                    <td data-label="Subject">
+                                        <span class="slds-text-body_regular">{c.subject}</span>
+                                    </td>
+                                    <td data-label="Category">
+                                        <span class="slds-text-body_regular">{c.category}</span>
+                                    </td>
+                                    <td data-label="Priority">
+                                        <span class="slds-text-body_regular">{c.priority}</span>
+                                    </td>
+                                    <td data-label="Status">
+                                        <span class="slds-text-body_regular">{c.status}</span>
+                                    </td>
+                                    <td data-label="SLA Status">
+                                        <span class={c.slaBadgeClass}>{c.slaStatus}</span>
+                                    </td>
+                                    <td data-label="Response Deadline">
+                                        <span class="slds-text-body_regular">{c.responseDeadlineFormatted}</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <div class="slds-m-top_medium slds-text-align_right">
+                        <span class="slds-text-body_small slds-text-color_weak">Showing {caseCount} open case(s)</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
